@@ -1033,7 +1033,61 @@ const navigation = [
 
       }
 
-    </style>
+          /* Final layout adjustments */
+
+      :root {
+        color-scheme: only light;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      body {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .site-main {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .home-main {
+        justify-content: flex-start;
+        padding: 30px 0 20px;
+      }
+
+      @media (max-width: 700px) {
+
+        .home-main {
+          padding: 8px 0 12px;
+        }
+
+        .header-top-row {
+          min-width: 0;
+        }
+
+        .brand-logo {
+          flex-shrink: 1;
+        }
+
+        .brand-signature {
+          max-width: 100%;
+        }
+
+        .header-utilities {
+          gap: 3px;
+        }
+
+        .footer-title {
+          min-width: 0;
+          overflow-wrap: break-word;
+        }
+
+      }
+</style>
 
   </body>
 
