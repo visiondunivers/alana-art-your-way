@@ -1,0 +1,46 @@
+backend:
+  name: github
+  repo: visiondunivers/alana-art-your-way
+  branch: main
+
+media_folder: public/images/artworks
+public_folder: /images/artworks
+
+locale: fr
+
+collections:
+  - name: catalog
+    label: Catalogue unique (Œuvres)
+    files:
+      - name: artworks
+        label: Liste complète des œuvres
+        file: src/data/artworks.json
+        fields:
+          - label: Œuvres
+            name: items
+            widget: list
+            summary: "{{fields.ref}} — {{fields.title_fr}} ({{fields.status}})"
+            fields:
+              - { label: Référence, name: ref, widget: string }
+              - { label: Titre (FR), name: title_fr, widget: string }
+              - { label: Titre (EN), name: title_en, widget: string, required: false }
+              - { label: Série, name: series, widget: string }
+              - { label: Année, name: year, widget: number, value_type: int }
+              - { label: Dimensions, name: dimensions, widget: string }
+              - { label: Technique & Matières, name: medium, widget: string }
+              - { label: Photo, name: image, widget: image, required: false }
+              - { label: Prix (EUR), name: price_eur, widget: number, value_type: float, required: false }
+              - label: Statut
+                name: status
+                widget: select
+                options:
+                  - { label: "Disponible", value: "disponible" }
+                  - { label: "Réservée", value: "reservee" }
+                  - { label: "Vendue", value: "vendue" }
+                  - { label: "Collection privée", value: "collection_privee" }
+                  - { label: "Non disponible", value: "non_disponible" }
+                  - { label: "Sur commande", value: "sur_commande" }
+                default: "disponible"
+              - { label: Affiche poster disponible, name: poster_available, widget: boolean, default: false }
+              - { label: Description (FR), name: description_fr, widget: text, required: false }
+              - { label: Description (EN), name: description_en, widget: text, required: false }
