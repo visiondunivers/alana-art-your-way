@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "basque-ocean",
+      "title_fr": "Basque Océan",
+      "title_en": "Basque Ocean",
+      "description_fr": "",
+      "description_en": "",
+      "cover_image": "",
+      "visible": true,
+      "display_order": 1
+    },
+    {
+      "id": "reves-au-feminin",
+      "title_fr": "Rêves au Féminin",
+      "title_en": "Feminine Dreams",
+      "description_fr": "",
+      "description_en": "",
+      "cover_image": "",
+      "visible": true,
+      "display_order": 2
+    },
+    {
+      "id": "mondes-interieurs",
+      "title_fr": "Mondes Intérieurs",
+      "title_en": "Inner Worlds",
+      "description_fr": "",
+      "description_en": "",
+      "cover_image": "",
+      "visible": true,
+      "display_order": 3
+    },
+    {
+      "id": "dentelles-du-temps",
+      "title_fr": "Dentelles du Temps",
+      "title_en": "Lace of Time",
+      "description_fr": "",
+      "description_en": "",
+      "cover_image": "",
+      "visible": true,
+      "display_order": 4
+    },
+    {
+      "id": "nature-poetique",
+      "title_fr": "Nature Poétique",
+      "title_en": "Poetic Nature",
+      "description_fr": "",
+      "description_en": "",
+      "cover_image": "",
+      "visible": true,
+      "display_order": 5
+    },
+    {
+      "id": "portraits-poetiques",
+      "title_fr": "Portraits Poétiques",
+      "title_en": "Poetic Portraits",
+      "description_fr": "",
+      "description_en": "",
+      "cover_image": "",
+      "visible": true,
+      "display_order": 6
+    },
+    {
+      "id": "memoire-des-lieux",
+      "title_fr": "Mémoire des Lieux",
+      "title_en": "Memory of Places",
+      "description_fr": "",
+      "description_en": "",
+      "cover_image": "",
+      "visible": true,
+      "display_order": 7
+    },
+    {
+      "id": "elements",
+      "title_fr": "Éléments",
+      "title_en": "Elements",
+      "description_fr": "",
+      "description_en": "",
+      "cover_image": "",
+      "visible": true,
+      "display_order": 8
+    }
+  ]
+}
