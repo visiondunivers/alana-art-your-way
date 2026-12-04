@@ -30,40 +30,74 @@ const normalizePath = (path: string) => {
 };
 
 const currentPath = normalizePath(Astro.url.pathname);
-const isEnPath = currentPath === "/en/" || currentPath.startsWith("/en/");
-const detectedLang: ActiveLang =
-  Astro.props.lang ?? (isEnPath ? "en" : DEFAULT_LANG);
 
-function resolveAlternatePaths(path: string, lang: ActiveLang): {
-  fr: string | null;
-  en: string | null;
-} {
+const detectedLang: ActiveLang =
+  Astro.props.lang ??
+  (currentPath.startsWith("/en/") ? "en" : DEFAULT_LANG);
+
+const isEnglish = detectedLang === "en";
+
+const isHome =
+  currentPath === "/" || currentPath === "/en/";
+
+const dict = uiDictionary[detectedLang];
+
+function resolveAlternatePaths(
+  path: string,
+  lang: ActiveLang
+): { fr: string | null; en: string | null } {
+
   const exact = ROUTE_PAIRS.find(
-    (pair) => pair.fr === path || pair.en === path
+    pair => pair.fr === path || pair.en === path
   );
+
   if (exact) {
     return { fr: exact.fr, en: exact.en };
   }
 
-  // Индивидуальные страницы произведений: /oeuvres/<slug>/ <-> /en/artworks/<slug>/
-  if (path.startsWith("/oeuvres/") && path.length > "/oeuvres/".length) {
+  if (path.startsWith("/oeuvres/")) {
     const rest = path.slice("/oeuvres/".length);
-    return { fr: path, en: `/en/artworks/${rest}` };
+
+    return {
+      fr: path,
+      en: `/en/artworks/${rest}`
+    };
   }
 
-  if (path.startsWith("/en/artworks/") && path.length > "/en/artworks/".length) {
+  if (path.startsWith("/en/artworks/")) {
     const rest = path.slice("/en/artworks/".length);
-    return { fr: `/oeuvres/${rest}`, en: path };
+
+    return {
+      fr: `/oeuvres/${rest}`,
+      en: path
+    };
   }
 
-  // Для прочих страниц не выдумываем несуществующий перевод, если пары нет в ROUTE_PAIRS
-  if (lang === "en") {
-    return { fr: null, en: path };
+  if (path.startsWith("/collections/")) {
+    const rest = path.slice("/collections/".length);
+
+    return {
+      fr: path,
+      en: `/en/collections/${rest}`
+    };
   }
-  return { fr: path, en: null };
+
+  if (path.startsWith("/en/collections/")) {
+    const rest = path.slice("/en/collections/".length);
+
+    return {
+      fr: `/collections/${rest}`,
+      en: path
+    };
+  }
+
+  return lang === "en"
+    ? { fr: null, en: path }
+    : { fr: path, en: null };
 }
 
-const computedAlternates = resolveAlternatePaths(currentPath, detectedLang);
+const computedAlternates =
+  resolveAlternatePaths(currentPath, detectedLang);
 
 const frPath: string | null =
   Astro.props.frAlternatePath !== undefined
@@ -79,7 +113,8 @@ const enPath: string | null =
       : null
     : computedAlternates.en;
 
-const fallbackHomePath = detectedLang === "en" ? "/en/" : "/";
+const homeHref = isEnglish ? "/en/" : "/";
+
 const langSwitchFrHref = frPath ?? "/";
 const langSwitchEnHref = enPath ?? "/en/";
 
@@ -87,21 +122,26 @@ const siteOrigin = Astro.site
   ? Astro.site.toString().replace(/\/$/, "")
   : Astro.url.origin;
 
-const activePath =
-  detectedLang === "en"
-    ? (enPath ?? currentPath)
-    : (frPath ?? currentPath);
-const canonicalUrl = `${siteOrigin}${activePath}`;
-const frUrl = frPath ? `${siteOrigin}${frPath}` : null;
-const enUrl = enPath ? `${siteOrigin}${enPath}` : null;
+const canonicalUrl =
+  new URL(currentPath, siteOrigin).href;
+
+const frUrl = frPath
+  ? new URL(frPath, siteOrigin).href
+  : null;
+
+const enUrl = enPath
+  ? new URL(enPath, siteOrigin).href
+  : null;
+
 const xDefaultUrl = frUrl ?? canonicalUrl;
 
-const dict = uiDictionary[detectedLang];
-const defaultTitle =
-  detectedLang === "en"
-    ? "Alana Bideplan — Painter | ART YOUR WAY"
-    : "Alana Bideplan — Artiste peintre | ART YOUR WAY";
-const defaultDescription = `${dict.brand.motto} ${dict.brand.tagline}`;
+const defaultTitle = isEnglish
+  ? "Alana Bideplan — Contemporary Artist | ART YOUR WAY"
+  : "Alana Bideplan — Artiste peintre | ART YOUR WAY";
+
+const defaultDescription = isEnglish
+  ? "The true luxury is the joy of living. ART YOUR WAY — The art of creating your own life."
+  : "Le vrai luxe, c’est la joie de vivre. ART YOUR WAY — c’est l’art de créer sa propre vie.";
 
 const {
   title = defaultTitle,
@@ -110,139 +150,235 @@ const {
   type = "website"
 } = Astro.props;
 
-const ogImage = image.startsWith("http") ? image : `${siteOrigin}${image}`;
-const instagramUrl = "https://www.instagram.com/alanabideplan/";
+const ogImage = new URL(image, siteOrigin).href;
+
+const instagramUrl =
+  "https://www.instagram.com/alanabideplan/";
+
+const navigation = [
+  {
+    label: dict.nav.home,
+    href: homeHref
+  },
+  {
+    label: dict.nav.collections,
+    href: isEnglish ? "/en/collections/" : "/collections/"
+  },
+  {
+    label: dict.nav.artworks,
+    href: isEnglish ? "/en/artworks/" : "/oeuvres/"
+  },
+  {
+    label: dict.nav.artist,
+    href: isEnglish ? "/en/artist/" : "/artiste/"
+  },
+  {
+    label: dict.nav.vision,
+    href: isEnglish ? "/en/artistic-vision/" : "/demarche/"
+  },
+  {
+    label: dict.nav.exhibitions,
+    href: isEnglish ? "/en/exhibitions/" : "/expositions/"
+  },
+  {
+    label: dict.nav.galleries,
+    href: isEnglish ? "/en/galleries/" : "/galeries/"
+  },
+  {
+    label: dict.nav.contact,
+    href: isEnglish ? "/en/contact/" : "/contact/"
+  }
+];
 ---
 
 <!doctype html>
 <html lang={detectedLang}>
+
   <head>
+
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
     <title>{title}</title>
+
     <meta name="description" content={description} />
 
     <link rel="canonical" href={canonicalUrl} />
-    {frUrl && <link rel="alternate" hreflang="fr" href={frUrl} />}
-    {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
-    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+
+    {frUrl && (
+      <link rel="alternate" hreflang="fr" href={frUrl} />
+    )}
+
+    {enUrl && (
+      <link rel="alternate" hreflang="en" href={enUrl} />
+    )}
+
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={xDefaultUrl}
+    />
 
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content="Alana Bideplan — ART YOUR WAY" />
+
+    <meta
+      property="og:site_name"
+      content="Alana Bideplan — ART YOUR WAY"
+    />
+
     <meta property="og:title" content={title} />
+
     <meta property="og:description" content={description} />
+
     <meta property="og:url" content={canonicalUrl} />
+
     <meta property="og:image" content={ogImage} />
+
     <meta
       property="og:locale"
-      content={detectedLang === "en" ? "en_US" : "fr_FR"}
+      content={isEnglish ? "en_US" : "fr_FR"}
     />
-    {detectedLang === "fr" && enUrl && (
+
+    {!isEnglish && enUrl && (
       <meta property="og:locale:alternate" content="en_US" />
     )}
-    {detectedLang === "en" && frUrl && (
+
+    {isEnglish && frUrl && (
       <meta property="og:locale:alternate" content="fr_FR" />
     )}
 
-    <link rel="icon" href="/images/logo-alana.png" />
-    <link rel="apple-touch-icon" href="/images/logo-alana.png" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="/images/logo-alana.png" />
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+      rel="apple-touch-icon"
+      href="/images/logo-alana.png"
+    />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
+
   </head>
+
   <body>
+
     <header class="site-header">
-      <div class="container header-inner">
-        <a
-          href={fallbackHomePath}
-          class="brand-logo"
-          aria-label="Alana Bideplan — ART YOUR WAY"
-        >
-          <span class="brand-top">
+
+      <div class="container header-stack">
+
+        <div class="header-top-row">
+
+          <a
+            href={homeHref}
+            class="brand-logo"
+            aria-label="ALANA — ART YOUR WAY"
+          >
+
             <img
               src="/images/logo-alana.png"
-              alt="Alana Bideplan"
-              class="brand-logo-img"
+              alt="Signature ALANA"
+              class="brand-signature"
             />
-            <span class="brand-identity">
-              <span class="brand-name">Alana Bideplan</span>
-              <span class="brand-sub">ART YOUR WAY</span>
-            </span>
-          </span>
-          <span class="brand-motto">{dict.brand.motto}</span>
-        </a>
 
-        <div class="header-controls">
-          <nav class="primary-nav" id="primaryNav" aria-label="Navigation principale">
-            <a href={detectedLang === "en" ? "/en/" : "/"}>{dict.nav.home}</a>
-            <a href={detectedLang === "en" ? "/en/collections/" : "/collections/"}>
-              {dict.nav.collections}
-            </a>
-            <a href={detectedLang === "en" ? "/en/artworks/" : "/oeuvres/"}>
-              {dict.nav.artworks}
-            </a>
-            <a href={detectedLang === "en" ? "/en/artist/" : "/artiste/"}>
-              {dict.nav.artist}
-            </a>
-            <a href={detectedLang === "en" ? "/en/artistic-vision/" : "/demarche/"}>
-              {dict.nav.vision}
-            </a>
-            <a href={detectedLang === "en" ? "/en/exhibitions/" : "/expositions/"}>
-              {dict.nav.exhibitions}
-            </a>
-            <a href={detectedLang === "en" ? "/en/galleries/" : "/galeries/"}>
-              {dict.nav.galleries}
-            </a>
-            <a href={detectedLang === "en" ? "/en/contact/" : "/contact/"}>
-              {dict.nav.contact}
-            </a>
-          </nav>
+          </a>
 
-          <div class="header-actions">
+          <div class="header-utilities">
+
+            <nav
+              class="lang-switch"
+              aria-label={isEnglish ? "Language" : "Langue"}
+            >
+
+              <a
+                href={langSwitchFrHref}
+                class:list={[
+                  "lang-link",
+                  { "is-active": !isEnglish }
+                ]}
+                hreflang="fr"
+                lang="fr"
+                aria-current={!isEnglish ? "true" : undefined}
+              >
+                FR
+              </a>
+
+              <span class="lang-sep" aria-hidden="true">
+                |
+              </span>
+
+              <a
+                href={langSwitchEnHref}
+                class:list={[
+                  "lang-link",
+                  { "is-active": isEnglish }
+                ]}
+                hreflang="en"
+                lang="en"
+                aria-current={isEnglish ? "true" : undefined}
+              >
+                EN
+              </a>
+
+            </nav>
+
             <a
               href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="social-link"
-              aria-label="Instagram Alana Bideplan"
+              aria-label="Instagram"
               title="Instagram"
             >
+
               <svg
-                width="17"
-                height="17"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.6"
+                stroke-width="1.5"
                 aria-hidden="true"
               >
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-              </svg>
-            </a>
 
-            <nav class="lang-switch" aria-label="Language switcher">
-              <a
-                href={langSwitchFrHref}
-                class:list={["lang-link", { "is-active": detectedLang === "fr" }]}
-                hreflang="fr"
-              >
-                FR
-              </a>
-              <span class="lang-sep" aria-hidden="true">|</span>
-              <a
-                href={langSwitchEnHref}
-                class:list={["lang-link", { "is-active": detectedLang === "en" }]}
-                hreflang="en"
-              >
-                EN
-              </a>
-            </nav>
+                <rect
+                  x="3"
+                  y="3"
+                  width="18"
+                  height="18"
+                  rx="5"
+                />
+
+                <circle cx="12" cy="12" r="4" />
+
+                <circle
+                  cx="17.5"
+                  cy="6.5"
+                  r="1"
+                  fill="currentColor"
+                  stroke="none"
+                />
+
+              </svg>
+
+            </a>
 
             <button
               type="button"
@@ -252,62 +388,172 @@ const instagramUrl = "https://www.instagram.com/alanabideplan/";
               aria-controls="primaryNav"
               aria-label="Menu"
             >
+
               <span></span>
               <span></span>
+
             </button>
+
           </div>
+
         </div>
+
+        <nav
+          class="primary-nav"
+          id="primaryNav"
+          aria-label={
+            isEnglish
+              ? "Main navigation"
+              : "Navigation principale"
+          }
+        >
+
+          {navigation.map(item => (
+            <a
+              href={item.href}
+              class:list={[
+                "nav-link",
+                { "is-current": currentPath === item.href }
+              ]}
+              aria-current={
+                currentPath === item.href ? "page" : undefined
+              }
+            >
+              {item.label}
+            </a>
+          ))}
+
+        </nav>
+
       </div>
+
     </header>
 
-    <main class="site-main">
+    <main class:list={["site-main", { "home-main": isHome }]}>
+
       <slot />
+
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-brand">
-          <p class="footer-title">Alana Bideplan — ART YOUR WAY</p>
-          <p class="footer-tagline">{dict.brand.tagline}</p>
-          <p class="footer-shipping">{dict.brand.internationalShipping}</p>
-        </div>
 
-        <div class="footer-links">
-          <a href={detectedLang === "en" ? "/en/artworks/" : "/oeuvres/"}>
-            {dict.nav.artworks}
-          </a>
-          <a href={detectedLang === "en" ? "/en/contact/" : "/contact/"}>
-            {dict.nav.contact}
-          </a>
-          <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
-            Instagram
-          </a>
-          <a href={detectedLang === "en" ? "/en/legal/" : "/mentions-legales/"}>
-            {dict.brand.legalNotice}
-          </a>
-          <a href={detectedLang === "en" ? "/en/privacy/" : "/confidentialite/"}>
-            {dict.brand.privacyPolicy}
-          </a>
-        </div>
+      <div class="container footer-inner">
+
+        <p class="footer-title">
+
+          © {new Date().getFullYear()} Alana Kapustina Bideplan.
+          All rights reserved.
+
+        </p>
+
+        <a
+          href={instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-instagram"
+          aria-label="Instagram"
+          title="Instagram"
+        >
+
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+
+            <rect
+              x="3"
+              y="3"
+              width="18"
+              height="18"
+              rx="5"
+            />
+
+            <circle cx="12" cy="12" r="4" />
+
+            <circle
+              cx="17.5"
+              cy="6.5"
+              r="1"
+              fill="currentColor"
+              stroke="none"
+            />
+
+          </svg>
+
+        </a>
+
       </div>
+
     </footer>
 
     <script is:inline>
+
       (function () {
-        const menuToggle = document.getElementById("menuToggle");
-        const primaryNav = document.getElementById("primaryNav");
-        if (menuToggle && primaryNav) {
-          menuToggle.addEventListener("click", function () {
-            const expanded = menuToggle.getAttribute("aria-expanded") === "true";
-            menuToggle.setAttribute("aria-expanded", String(!expanded));
-            primaryNav.classList.toggle("is-open", !expanded);
-          });
+
+        const menuToggle =
+          document.getElementById("menuToggle");
+
+        const primaryNav =
+          document.getElementById("primaryNav");
+
+        if (!menuToggle || !primaryNav) return;
+
+        function closeMenu() {
+
+          menuToggle.setAttribute("aria-expanded", "false");
+
+          primaryNav.classList.remove("is-open");
+
         }
+
+        menuToggle.addEventListener("click", function () {
+
+          const expanded =
+            menuToggle.getAttribute("aria-expanded") === "true";
+
+          menuToggle.setAttribute(
+            "aria-expanded",
+            String(!expanded)
+          );
+
+          primaryNav.classList.toggle("is-open", !expanded);
+
+        });
+
+        primaryNav.querySelectorAll("a").forEach(function (link) {
+
+          link.addEventListener("click", closeMenu);
+
+        });
+
+        document.addEventListener("keydown", function (event) {
+
+          if (
+            event.key === "Escape" &&
+            menuToggle.getAttribute("aria-expanded") === "true"
+          ) {
+
+            closeMenu();
+
+            menuToggle.focus();
+
+          }
+
+        });
+
       })();
+
     </script>
 
     <style is:global>
+
       :root {
+
         --color-bg: #faf9f6;
         --color-surface: #ffffff;
         --color-accent: #495d87;
@@ -315,307 +561,480 @@ const instagramUrl = "https://www.instagram.com/alanabideplan/";
         --color-text: #22252a;
         --color-muted: #666c75;
         --color-border: #e4e6eb;
-        --font-serif: "Cormorant Garamond", Georgia, serif;
-        --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+        --font-serif:
+          "Cormorant Garamond", Georgia, serif;
+
+        --font-sans:
+          "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+        --font-signature:
+          "La Belle Aurore", cursive;
+
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
+
         box-sizing: border-box;
+
+      }
+
+      html,
+      body {
+
+        margin: 0;
+        padding: 0;
+        width: 100%;
+
       }
 
       body {
-        margin: 0;
+
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        display: flex;
+        flex-direction: column;
+
         background: var(--color-bg);
         color: var(--color-text);
+
         font-family: var(--font-sans);
         font-weight: 300;
         line-height: 1.65;
+
         -webkit-font-smoothing: antialiased;
+
+      }
+
+      img {
+
+        max-width: 100%;
+
       }
 
       a {
+
         color: inherit;
         text-decoration: none;
+
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+
       }
 
       .container {
-        width: min(1240px, 92vw);
+
+        width: min(1180px, 92%);
         margin: 0 auto;
+
       }
 
       .site-header {
+
         position: sticky;
         top: 0;
         z-index: 40;
-        background: rgba(250, 249, 246, 0.95);
+
+        background: rgba(250, 249, 246, 0.97);
         backdrop-filter: blur(8px);
+
         border-bottom: 1px solid var(--color-border);
+
       }
 
-      .header-inner {
+      .header-stack {
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 5px;
+        padding: 10px 0 8px;
+
+      }
+
+      .header-top-row {
+
         display: flex;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0.75rem 1.25rem;
-        padding: 0.85rem 0;
+
+        gap: 12px;
+
       }
 
       .brand-logo {
-        display: flex;
-        flex-direction: column;
-        gap: 0.1rem;
-        min-width: 0;
-      }
 
-      .brand-top {
         display: inline-flex;
         align-items: center;
-        gap: 0.55rem;
-        color: var(--color-accent);
+        min-width: 0;
+
       }
 
-      .brand-logo-img {
-        height: 36px;
+      .brand-signature {
+
+        display: block;
+
         width: auto;
+        height: 38px;
+        max-width: 150px;
+
         object-fit: contain;
-        flex-shrink: 0;
+        object-position: left center;
+
       }
 
-      .brand-identity {
-        display: inline-flex;
-        align-items: baseline;
-        flex-wrap: wrap;
-        gap: 0.2rem 0.55rem;
-      }
+      .header-utilities {
 
-      .brand-name {
-        font-family: var(--font-serif);
-        font-size: 1.55rem;
-        font-weight: 500;
-        letter-spacing: 0.04em;
-        line-height: 1.1;
-      }
-
-      .brand-sub {
-        font-family: var(--font-sans);
-        font-size: 0.7rem;
-        font-weight: 400;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--color-muted);
-      }
-
-      .brand-motto {
-        font-family: var(--font-serif);
-        font-style: italic;
-        font-size: 0.88rem;
-        color: var(--color-muted);
-      }
-
-      .header-controls {
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 0.75rem 1.1rem;
-      }
 
-      .primary-nav {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 0.9rem;
-        font-size: 0.85rem;
-        letter-spacing: 0.02em;
-      }
+        gap: 12px;
 
-      .primary-nav a:hover {
-        color: var(--color-accent);
-      }
-
-      .header-actions {
-        display: flex;
-        align-items: center;
-        gap: 0.55rem;
         flex-shrink: 0;
-      }
 
-      .social-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 32px;
-        height: 32px;
-        border-radius: 999px;
-        border: 1px solid var(--color-border);
-        background: var(--color-surface);
-        color: var(--color-accent);
-        transition: background 0.2s ease, color 0.2s ease;
-      }
-
-      .social-link:hover {
-        background: var(--color-accent);
-        color: var(--color-surface);
-        border-color: var(--color-accent);
       }
 
       .lang-switch {
-        display: inline-flex;
+
+        display: flex;
         align-items: center;
-        gap: 0.25rem;
-        padding: 0.22rem 0.6rem;
-        border: 1px solid var(--color-border);
-        border-radius: 999px;
-        background: var(--color-surface);
+
+        gap: 5px;
+
       }
 
       .lang-link {
-        padding: 0.1rem 0.2rem;
-        font-size: 0.78rem;
-        letter-spacing: 0.06em;
+
+        font-size: 12px;
+        font-weight: 400;
+
         color: var(--color-muted);
-        transition: color 0.2s ease;
+
+        padding: 8px 3px;
+
       }
 
       .lang-link.is-active {
+
         color: var(--color-accent);
         font-weight: 500;
+
       }
 
       .lang-sep {
-        color: var(--color-border);
-        font-size: 0.75rem;
+
+        font-size: 12px;
+        color: var(--color-muted);
+
+      }
+
+      .social-link,
+      .footer-instagram {
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 40px;
+        height: 40px;
+
+        flex-shrink: 0;
+
+        color: var(--color-accent);
+
+        transition: opacity 0.2s ease;
+
+      }
+
+      .social-link svg,
+      .footer-instagram svg {
+
+        display: block;
+        width: 20px;
+        height: 20px;
+
+        flex-shrink: 0;
+
+      }
+
+      .social-link:hover,
+      .footer-instagram:hover {
+
+        opacity: 0.65;
+
+      }
+
+      .primary-nav {
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 8px 24px;
+
+        padding: 5px 0 3px;
+
+      }
+
+      .nav-link {
+
+        position: relative;
+
+        font-size: 13px;
+        font-weight: 400;
+
+        padding: 4px 0;
+
+      }
+
+      .nav-link:hover,
+      .nav-link.is-current {
+
+        color: var(--color-accent);
+
+      }
+
+      .nav-link.is-current::after {
+
+        content: "";
+
+        position: absolute;
+
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        height: 1px;
+
+        background: var(--color-accent);
+
       }
 
       .menu-toggle {
+
         display: none;
+
         flex-direction: column;
+        align-items: center;
         justify-content: center;
+
         gap: 5px;
-        width: 36px;
-        height: 36px;
-        border: 1px solid var(--color-border);
-        border-radius: 8px;
-        background: var(--color-surface);
+
+        width: 40px;
+        height: 40px;
+
+        padding: 8px;
+
+        border: 0;
+        background: transparent;
+
         cursor: pointer;
-        padding: 0 8px;
+
       }
 
       .menu-toggle span {
+
         display: block;
-        height: 1.5px;
+
         width: 100%;
+        height: 1.5px;
+
         background: var(--color-accent);
+
       }
 
       .site-main {
-        min-height: 70vh;
-        padding: 2.5rem 0 4rem;
+
+        flex: 1;
+        min-width: 0;
+
+        padding: 30px 0 40px;
+
+      }
+
+      .home-main {
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        padding: 20px 0;
+
       }
 
       .site-footer {
+
+        margin-top: auto;
+
+        padding: 8px 0;
+
         border-top: 1px solid var(--color-border);
-        background: var(--color-surface);
-        padding: 2.5rem 0;
-        font-size: 0.9rem;
-        color: var(--color-muted);
+
+        background: var(--color-bg);
+
       }
 
       .footer-inner {
+
         display: flex;
-        flex-wrap: wrap;
+        align-items: center;
         justify-content: space-between;
-        gap: 2rem;
+
+        gap: 12px;
+
       }
 
       .footer-title {
-        font-family: var(--font-serif);
-        font-size: 1.3rem;
-        color: var(--color-accent);
-        margin: 0 0 0.25rem;
-      }
 
-      .footer-tagline {
-        font-family: var(--font-serif);
-        font-style: italic;
-        margin: 0 0 0.35rem;
-        color: var(--color-text);
-      }
-
-      .footer-shipping {
         margin: 0;
-        font-size: 0.84rem;
+
+        font-family: var(--font-sans);
+        font-size: 11px;
+        font-weight: 400;
+
+        color: var(--color-muted);
+
+        line-height: 1.5;
+
       }
 
-      .footer-links {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 1.25rem;
-      }
+      @media (max-width: 960px) {
 
-      .footer-links a:hover {
-        color: var(--color-accent);
-      }
-
-      @media (max-width: 1080px) {
         .menu-toggle {
-          display: inline-flex;
-        }
 
-        .header-controls {
-          position: static;
+          display: inline-flex;
+
         }
 
         .primary-nav {
+
           display: none;
-          position: absolute;
-          top: 100%;
-          left: 0;
-          right: 0;
+
           flex-direction: column;
           align-items: flex-start;
-          gap: 0.85rem;
-          padding: 1.25rem 4vw;
-          background: var(--color-bg);
-          border-bottom: 1px solid var(--color-border);
+
+          gap: 10px;
+          padding: 12px 0;
+
+          max-height: 65vh;
+          overflow-y: auto;
+
         }
 
         .primary-nav.is-open {
+
           display: flex;
+
         }
+
+        .nav-link {
+
+          font-size: 14px;
+
+        }
+
       }
 
       @media (max-width: 600px) {
-        .header-inner {
-          flex-direction: column;
-          align-items: stretch;
+
+        .header-stack {
+
+          padding: 7px 0;
+          gap: 0;
+
         }
 
-        .header-controls {
-          justify-content: space-between;
-          width: 100%;
+        .header-top-row {
+
+          gap: 5px;
+
         }
 
-        .brand-logo-img {
-          height: 30px;
+        .brand-signature {
+
+          height: 32px;
+          max-width: 120px;
+
         }
 
-        .brand-name {
-          font-size: 1.32rem;
+        .header-utilities {
+
+          gap: 4px;
+
         }
 
-        .brand-sub {
-          font-size: 0.64rem;
-          letter-spacing: 0.11em;
+        .lang-switch {
+
+          gap: 3px;
+
         }
 
-        .brand-motto {
-          font-size: 0.8rem;
+        .lang-link {
+
+          font-size: 11px;
+
         }
+
+        .social-link,
+        .menu-toggle {
+
+          width: 36px;
+          height: 40px;
+
+        }
+
+        .site-main {
+
+          padding: 20px 0 30px;
+
+        }
+
+        .home-main {
+
+          justify-content: flex-start;
+          padding: 12px 0;
+
+        }
+
+        .footer-title {
+
+          font-size: 10px;
+
+        }
+
+        .footer-inner {
+
+          gap: 8px;
+
+        }
+
       }
+
+      @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+
+          scroll-behavior: auto !important;
+          transition: none !important;
+
+        }
+
+      }
+
     </style>
+
   </body>
+
 </html>
- 
