@@ -1087,6 +1087,24 @@ const navigation = [
         }
 
       }
+body:has(.home-main) {
+  min-height: 0;
+}
+
+.home-main {
+  flex: none;
+  padding: 35px 0 40px;
+}
+
+body:has(.home-main) .site-footer {
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  .home-main {
+    padding: 12px 0 20px;
+  }
+}
 </style>
 
   </body>
