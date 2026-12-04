@@ -79,6 +79,7 @@ export const uiDictionary: Record<
     brand: {
       motto: string;
       tagline: string;
+      discoverUniverse: string;
       discoverArtworks: string;
       featuredArtwork: string;
       internationalShipping: string;
@@ -142,6 +143,7 @@ export const uiDictionary: Record<
     brand: {
       motto: "Le vrai luxe, c’est la joie de vivre.",
       tagline: "L’art de créer sa propre vie.",
+      discoverUniverse: "Découvrir mon univers",
       discoverArtworks: "Découvrir les œuvres",
       featuredArtwork: "Œuvre à la une",
       internationalShipping: "Livraison internationale",
@@ -205,6 +207,7 @@ export const uiDictionary: Record<
     brand: {
       motto: "True luxury is the joy of living.",
       tagline: "The art of creating your own life.",
+      discoverUniverse: "Discover my world",
       discoverArtworks: "Discover the artworks",
       featuredArtwork: "Featured artwork",
       internationalShipping: "International shipping",
