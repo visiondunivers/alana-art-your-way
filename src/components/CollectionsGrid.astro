@@ -1,0 +1,209 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import collectionsData from "../data/collections.json";
+import { type ActiveLang } from "../data/i18n";
+
+interface Props {
+  lang: ActiveLang;
+}
+
+const { lang } = Astro.props;
+const isEnglish = lang === "en";
+
+const pageTitle = "Collections";
+
+const pageDescription = isEnglish
+  ? "Discover the artistic collections of Alana Bideplan."
+  : "Découvrez les collections artistiques d’Alana Bideplan.";
+
+const collections = collectionsData.items
+  .filter((collection) => collection.visible)
+  .sort((a, b) => a.display_order - b.display_order);
+
+const basePath = isEnglish
+  ? "/en/collections/"
+  : "/collections/";
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${pageTitle} — Alana Bideplan | ART YOUR WAY`}
+  description={pageDescription}
+  frAlternatePath="/collections/"
+  enAlternatePath="/en/collections/"
+>
+
+  <section class="collections-section">
+
+    <h1 class="page-title">
+      {pageTitle}
+    </h1>
+
+    <div class="collections-grid">
+
+      {collections.map((collection) => {
+
+        const title = isEnglish
+          ? collection.title_en || collection.title_fr
+          : collection.title_fr;
+
+        return (
+
+          <a
+            href={`${basePath}${collection.id}/`}
+            class="collection-card"
+          >
+
+            <div class="collection-image">
+
+              {collection.cover_image ? (
+
+                <img
+                  src={collection.cover_image}
+                  alt={title}
+                  loading="lazy"
+                  decoding="async"
+                />
+
+              ) : (
+
+                <div
+                  class="image-placeholder"
+                  aria-hidden="true"
+                />
+
+              )}
+
+            </div>
+
+            <h2 class="collection-title">
+              {title}
+            </h2>
+
+          </a>
+
+        );
+
+      })}
+
+    </div>
+
+  </section>
+
+</BaseLayout>
+
+<style>
+
+  .collections-section {
+    width: calc(100% - 40px);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 30px 0 60px;
+  }
+
+  .page-title {
+    font-family: var(--font-serif);
+    font-size: 38px;
+    font-weight: 400;
+    text-align: center;
+    color: var(--color-accent);
+    margin: 0 0 35px;
+  }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+    gap: 35px 28px;
+  }
+
+  .collection-card {
+    display: block;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .collection-image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #eeece7;
+  }
+
+  .collection-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #eeece7;
+  }
+
+  .collection-card:hover img {
+    transform: scale(1.035);
+  }
+
+  .collection-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--color-accent);
+    margin: 12px 0 0;
+  }
+
+  .collection-card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 5px;
+  }
+
+  @media (max-width: 900px) {
+
+    .collections-grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+      gap: 28px 20px;
+    }
+
+  }
+
+  @media (max-width: 550px) {
+
+    .collections-section {
+      width: calc(100% - 32px);
+      max-width: 420px;
+      padding: 20px 0 35px;
+    }
+
+    .collections-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .page-title {
+      font-size: 30px;
+      margin-bottom: 25px;
+    }
+
+    .collection-title {
+      font-size: 23px;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .collection-image img {
+      transition: none;
+    }
+
+  }
+
+</style>
