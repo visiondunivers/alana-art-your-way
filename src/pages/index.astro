@@ -35,7 +35,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </p>
 
         <p class="home-tagline">
-          ART YOUR WAY — c’est l’art de créer sa propre vie.
+          <span class="brand-title">ART YOUR WAY</span>
+          <span>C’est l’art de créer sa propre vie.</span>
         </p>
 
         <a href="/collections/" class="discover-link">
@@ -55,65 +56,80 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   .home {
     width: 100%;
-    padding: 20px 0;
+    min-width: 0;
+    padding: 30px 0;
   }
 
   .home-inner {
-    width: 90%;
-    max-width: 1000px;
+    width: calc(100% - 32px);
+    max-width: 920px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
-    gap: 45px;
+    gap: 30px;
   }
 
   .home-photo {
-    width: 100%;
-    min-width: 0;
     display: flex;
     justify-content: center;
+    width: 100%;
+    min-width: 0;
   }
 
   .home-photo img {
     display: block;
-    width: 100%;
-    max-width: 340px;
+    width: auto;
     height: auto;
-    max-height: 480px;
+    max-width: 100%;
+    max-height: 520px;
     object-fit: contain;
   }
 
   .home-content {
+    width: 100%;
     min-width: 0;
     text-align: center;
-    padding: 15px 0;
+    overflow-wrap: break-word;
+    padding: 10px 0;
   }
 
   .artist-name {
-    font-family: "La Belle Aurore", cursive;
+    font-family: var(--font-signature);
     font-size: 30px;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.3;
     color: var(--color-accent);
-    margin: 0 0 24px;
+    margin: 0 0 18px;
   }
 
   .home-motto {
     font-family: var(--font-serif);
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 400;
     line-height: 1.3;
-    margin: 0 0 20px;
+    margin: 0 0 18px;
   }
 
   .home-tagline {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     font-family: var(--font-serif);
-    font-size: 21px;
+    font-size: 20px;
     font-style: italic;
-    line-height: 1.5;
+    font-weight: 400;
+    line-height: 1.4;
     color: var(--color-accent);
-    margin: 0 0 26px;
+    margin: 0 0 22px;
+  }
+
+  .brand-title {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.12em;
   }
 
   .discover-link {
@@ -126,7 +142,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     border: 1px solid var(--color-accent);
     color: var(--color-accent);
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
     transition: background-color 0.2s, color 0.2s;
   }
 
@@ -138,41 +156,48 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   @media (max-width: 700px) {
 
     .home {
-      padding: 8px 0;
+      padding: 12px 0;
     }
 
     .home-inner {
       grid-template-columns: minmax(0, 1fr);
+      width: calc(100% - 32px);
       gap: 12px;
-      width: 90%;
     }
 
     .home-photo img {
-      max-width: 240px;
+      max-width: min(240px, 100%);
       max-height: 340px;
     }
 
     .home-content {
-      padding: 5px 0 15px;
+      padding: 4px 0 12px;
     }
 
     .artist-name {
-      font-size: 26px;
-      margin-bottom: 12px;
+      font-size: 23px;
+      margin-bottom: 10px;
     }
 
     .home-motto {
-      font-size: 24px;
+      font-size: 20px;
+      line-height: 1.3;
       margin-bottom: 12px;
     }
 
     .home-tagline {
-      font-size: 18px;
-      margin-bottom: 18px;
+      font-size: 16px;
+      margin-bottom: 16px;
+      gap: 3px;
+    }
+
+    .brand-title {
+      font-size: 11px;
     }
 
     .discover-link {
-      font-size: 13px;
+      font-size: 12px;
+      padding: 8px 14px;
     }
 
   }
