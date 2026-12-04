@@ -1,8 +1,21 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  output: 'static',
+  site: "https://alana-art-your-way.pages.dev",
+
+  output: "static",
+
+  trailingSlash: "always",
+
   build: {
-    format: 'directory'
+    format: "directory"
+  },
+
+  i18n: {
+    defaultLocale: "fr",
+    locales: ["fr", "en"],
+    routing: {
+      prefixDefaultLocale: false
+    }
   }
 });
