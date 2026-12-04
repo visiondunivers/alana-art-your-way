@@ -20,12 +20,21 @@ collections:
           - label: Œuvres
             name: items
             widget: list
-            summary: "{{fields.ref}} - {{fields.title_fr}}"
+            summary: "{{fields.ref}} — {{fields.title_fr}}"
             fields:
               - { label: Référence, name: ref, widget: string }
-              - { label: Titre (FR), name: title_fr, widget: string }
-              - { label: Titre (EN), name: title_en, widget: string, required: false }
-              - { label: Série, name: series, widget: string }
+              - { label: Titre, name: title_fr, widget: string }
+              - label: Série
+                name: series
+                widget: select
+                options:
+                  - "Basque Océan"
+                  - "Rêves au Féminin"
+                  - "Mondes Intérieurs"
+                  - "Dentelles du Temps"
+                  - "Nature Poétique"
+                  - "Portraits Poétiques"
+                  - "Mémoire des Lieux"
               - { label: Année, name: year, widget: number, value_type: int }
               - { label: Dimensions, name: dimensions, widget: string }
               - { label: Technique et matières, name: medium, widget: string }
@@ -44,8 +53,7 @@ collections:
                 default: disponible
               - { label: Œuvre à la une, name: featured, widget: boolean, default: false }
               - { label: Poster disponible, name: poster_available, widget: boolean, default: false }
-              - { label: Description (FR), name: description_fr, widget: text, required: false }
-              - { label: Description (EN), name: description_en, widget: text, required: false }
+              - { label: Description, name: description_fr, widget: text, required: false }
               - label: Photos en intérieur
                 name: interiors
                 widget: list
