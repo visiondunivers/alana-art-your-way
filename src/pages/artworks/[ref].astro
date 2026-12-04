@@ -1,1 +1,16 @@
+---
+import ArtworkPage from "../../components/ArtworkPage.astro";
+import artworksData from "../../data/artworks.json";
+
+export function getStaticPaths() {
+  return artworksData.items.map((artwork) => ({
+    params: { ref: artwork.ref },
+    props: { artwork },
+  }));
+}
+
+const { artwork } = Astro.props;
+---
+
+<ArtworkPage artwork={artwork} lang="fr" />
 
