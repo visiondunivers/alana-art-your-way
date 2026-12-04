@@ -10,16 +10,17 @@ locale: fr
 
 collections:
   - name: catalog
-    label: Catalogue unique (Œuvres)
+    label: Catalogue des œuvres
     files:
       - name: artworks
         label: Liste complète des œuvres
         file: src/data/artworks.json
+        format: json
         fields:
           - label: Œuvres
             name: items
             widget: list
-            summary: "{{fields.ref}} — {{fields.title_fr}} ({{fields.status}})"
+            summary: "{{fields.ref}} - {{fields.title_fr}}"
             fields:
               - { label: Référence, name: ref, widget: string }
               - { label: Titre (FR), name: title_fr, widget: string }
@@ -27,20 +28,29 @@ collections:
               - { label: Série, name: series, widget: string }
               - { label: Année, name: year, widget: number, value_type: int }
               - { label: Dimensions, name: dimensions, widget: string }
-              - { label: Technique & Matières, name: medium, widget: string }
-              - { label: Photo, name: image, widget: image, required: false }
+              - { label: Technique et matières, name: medium, widget: string }
+              - { label: Photo principale, name: image, widget: image }
               - { label: Prix (EUR), name: price_eur, widget: number, value_type: float, required: false }
               - label: Statut
                 name: status
                 widget: select
                 options:
-                  - { label: "Disponible", value: "disponible" }
-                  - { label: "Réservée", value: "reservee" }
-                  - { label: "Vendue", value: "vendue" }
-                  - { label: "Collection privée", value: "collection_privee" }
-                  - { label: "Non disponible", value: "non_disponible" }
-                  - { label: "Sur commande", value: "sur_commande" }
-                default: "disponible"
-              - { label: Affiche poster disponible, name: poster_available, widget: boolean, default: false }
+                  - { label: Disponible, value: disponible }
+                  - { label: Réservée, value: reservee }
+                  - { label: Vendue, value: vendue }
+                  - { label: Collection privée, value: collection_privee }
+                  - { label: Non disponible, value: non_disponible }
+                  - { label: Sur commande, value: sur_commande }
+                default: disponible
+              - { label: Œuvre à la une, name: featured, widget: boolean, default: false }
+              - { label: Poster disponible, name: poster_available, widget: boolean, default: false }
               - { label: Description (FR), name: description_fr, widget: text, required: false }
               - { label: Description (EN), name: description_en, widget: text, required: false }
+              - label: Photos en intérieur
+                name: interiors
+                widget: list
+                required: false
+                field:
+                  label: Photo
+                  name: photo
+                  widget: image
