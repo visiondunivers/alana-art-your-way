@@ -1,14 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import catalog from "../data/artworks.json";
 import fs from "node:fs";
 import path from "node:path";
-
-const artworks = catalog.items ?? [];
-const featuredWork =
-  artworks.find((item) => item.featured === true) ??
-  artworks.find((item) => item.ref === "2026-RF-01") ??
-  artworks[0];
 
 const expositionPhotoPath = path.join(
   process.cwd(),
@@ -17,95 +10,83 @@ const expositionPhotoPath = path.join(
   "alana-exposition-01.png"
 );
 const hasExpositionPhoto = fs.existsSync(expositionPhotoPath);
-
-const heroImage = hasExpositionPhoto
-  ? "/images/alana-exposition-01.png"
-  : featuredWork?.image ?? "/images/artworks/2026-RF-01-souffle-atlantique.jpg";
-
-const heroAlt = hasExpositionPhoto
-  ? "Alana entourée de ses œuvres lors d’une exposition"
-  : featuredWork?.title_fr ?? "Œuvre d’Alana";
+const heroImage = hasExpositionPhoto ? "/images/alana-exposition-01.png" : "";
 ---
 
-<BaseLayout title="ALANA — Art Your Way">
+<BaseLayout title="Alana Bideplan — Art Your Way">
   <main class="page-wrap">
     <section class="hero-atelier">
       <div class="hero-copy">
-        <h1 class="artist-name">ALANA</h1>
-        <p class="artist-subtitle">
-          Artiste plasticienne · Peinture, couleur et matière sur la côte atlantique
+        <h1 class="artist-script">Alana Bideplan</h1>
+
+        <p class="artist-phrase">
+          Peinture, lumière et matière — l’élan vivant de l’instant.
+        </p>
+
+        <p class="artist-echo">
+          Sur la côte atlantique, entre atelier, couleur et mouvement.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#oeuvres">Découvrir les œuvres</a>
-          <a class="btn btn-secondary" href="#atelier">L’atelier</a>
+          <a class="btn btn-primary" href="/oeuvres">Découvrir les œuvres</a>
+          <a class="artist-link" href="/admin/">Espace artiste</a>
         </div>
       </div>
 
       <div class="hero-media">
-        <img src={heroImage} alt={heroAlt} class="hero-photo" />
+        {heroImage && (
+          <figure class="hero-frame">
+            <img
+              src={heroImage}
+              alt="Alana Bideplan entourée de ses œuvres lors d’une exposition"
+              class="hero-photo"
+            />
+          </figure>
+        )}
       </div>
     </section>
-
-    <section id="atelier" class="atelier-note">
-      <p>
-        Un travail attentif à la lumière, aux textures et à la présence vivante de la matière,
-        entre la côte atlantique, l’atelier et les lieux qui accueillent chaque toile.
-      </p>
-    </section>
-
-    {featuredWork && (
-      <section id="oeuvres" class="work-preview">
-        <div class="work-media">
-          <img
-            src={featuredWork.image}
-            alt={featuredWork.title_fr}
-            class="work-photo"
-          />
-        </div>
-
-        <div class="work-details">
-          <p class="work-meta">
-            {featuredWork.series} · {featuredWork.year}
-          </p>
-          <h2 class="work-title">{featuredWork.title_fr}</h2>
-          <p class="work-specs">
-            {featuredWork.dimensions}
-            {featuredWork.price_eur ? ` · ${featuredWork.price_eur} €` : ""}
-          </p>
-        </div>
-      </section>
-    )}
   </main>
 </BaseLayout>
 
 <style>
   .page-wrap {
-    max-width: 1160px;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 0 1.75rem 5rem;
+    padding: 0 2rem 4.5rem;
   }
 
   .hero-atelier {
-    padding: 3.5rem 0 4.5rem;
+    padding: 3rem 0 3.5rem;
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: 0.86fr 1.44fr;
     gap: 3.5rem;
     align-items: center;
   }
 
-  .artist-name {
+  .artist-script {
     margin: 0;
-    font-size: clamp(2.5rem, 4.8vw, 3.8rem);
-    line-height: 1.04;
-    letter-spacing: 0.08em;
-    font-weight: 500;
-    color: #1c1917;
+    font-family: "Alex Brush", cursive;
+    font-size: clamp(3.4rem, 6.2vw, 5.3rem);
+    line-height: 1.08;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: #8c432b;
   }
 
-  .artist-subtitle {
-    margin: 1rem 0 2rem;
-    font-size: 1.05rem;
+  .artist-phrase {
+    margin: 1.25rem 0 0.7rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.28rem, 2vw, 1.58rem);
+    line-height: 1.45;
+    color: #292524;
+    max-width: 30ch;
+  }
+
+  .artist-echo {
+    margin: 0 0 2.25rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 1.08rem;
     line-height: 1.65;
     color: #57534e;
     max-width: 34ch;
@@ -114,108 +95,84 @@ const heroAlt = hasExpositionPhoto
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.85rem;
+    align-items: center;
+    gap: 1.25rem;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.72rem 1.45rem;
+    padding: 0.78rem 1.6rem;
     border-radius: 999px;
     font-size: 0.92rem;
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.22s ease, transform 0.22s ease, color 0.22s ease;
   }
 
   .btn-primary {
-    background-color: #1c1917;
+    background-color: #8c432b;
     color: #faf7f2;
-    border: 1px solid #1c1917;
+    border: 1px solid #8c432b;
   }
 
   .btn-primary:hover {
-    background-color: #38332e;
+    background-color: #723420;
+    border-color: #723420;
+    transform: translateY(-1px);
   }
 
-  .btn-secondary {
-    background-color: transparent;
-    color: #1c1917;
-    border: 1px solid #d6d0c4;
+  .artist-link {
+    font-size: 0.88rem;
+    color: #78716c;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
 
-  .btn-secondary:hover {
-    border-color: #1c1917;
+  .artist-link:hover {
+    color: #292524;
+    border-bottom-color: #292524;
   }
 
   .hero-media {
     width: 100%;
   }
 
+  .hero-frame {
+    margin: 0;
+    padding: 0.65rem;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(28, 25, 23, 0.08);
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(28, 25, 23, 0.06);
+  }
+
   .hero-photo {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    min-height: 460px;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: center 15%;
     border-radius: 4px;
   }
 
-  .atelier-note {
-    max-width: 680px;
-    margin: 0 auto 5rem;
-    text-align: center;
-    color: #57534e;
-    font-size: 1rem;
-    line-height: 1.8;
-  }
-
-  .work-preview {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 3rem;
-    align-items: center;
-    padding-top: 2rem;
-    border-top: 1px solid rgba(28, 25, 23, 0.08);
-  }
-
-  .work-photo {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 4px;
-  }
-
-  .work-meta {
-    margin: 0 0 0.4rem;
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
-    color: #78716c;
-  }
-
-  .work-title {
-    margin: 0 0 0.5rem;
-    font-size: 1.75rem;
-    font-weight: 500;
-    color: #1c1917;
-  }
-
-  .work-specs {
-    margin: 0;
-    font-size: 0.98rem;
-    color: #44403c;
-  }
-
-  @media (max-width: 860px) {
-    .hero-atelier,
-    .work-preview {
-      grid-template-columns: 1fr;
-      gap: 2rem;
+  @media (max-width: 900px) {
+    .page-wrap {
+      padding: 0 1.25rem 3.5rem;
     }
 
     .hero-atelier {
-      padding: 2.25rem 0 3rem;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 1.75rem 0 2.5rem;
+    }
+
+    .hero-photo {
+      min-height: 320px;
+      aspect-ratio: 4 / 3;
     }
   }
 </style>
