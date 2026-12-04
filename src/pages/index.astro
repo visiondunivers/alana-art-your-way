@@ -1,8 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import artworks from "../data/artworks.json";
+import catalog from "../data/artworks.json";
 
-const hero = artworks[0];
+const artworks = catalog.items ?? [];
+const hero =
+  artworks.find((item) => item.featured === true) ??
+  artworks.find((item) => item.ref === "2026-RF-01") ??
+  artworks[0];
 ---
 <BaseLayout title="ALANA — ART YOUR WAY | Accueil">
   <main style="max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem;">
