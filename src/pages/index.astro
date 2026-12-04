@@ -1,138 +1,180 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { uiDictionary, type ActiveLang } from "../data/i18n";
-
-const lang: ActiveLang = "fr";
-const dict = uiDictionary[lang];
 ---
 
 <BaseLayout
-  lang={lang}
-  title="Alana Kapustina Bideplan — Artiste peintre | ART YOUR WAY"
-  description={`${dict.brand.motto} ${dict.brand.tagline}`}
+  lang="fr"
+  title="Alana Bideplan — Artiste peintre | ART YOUR WAY"
+  description="Le vrai luxe, c’est la joie de vivre. ART YOUR WAY — c’est l’art de créer sa propre vie."
   image="/images/alana-exposition-01.png"
   frAlternatePath="/"
   enAlternatePath="/en/"
 >
+
   <section class="home">
-    <div class="container home-inner">
+
+    <div class="home-inner">
+
       <div class="home-photo">
         <img
           src="/images/alana-exposition-01.png"
-          alt="Alana Kapustina Bideplan — ART YOUR WAY"
+          alt="Alana Bideplan — Artiste peintre"
           loading="eager"
           fetchpriority="high"
         />
       </div>
 
       <div class="home-content">
-        <h1 class="home-motto">
-          {dict.brand.motto}
+
+        <h1 class="artist-name">
+          Alana Bideplan
         </h1>
 
+        <p class="home-motto">
+          Le vrai luxe, c’est la joie de vivre.
+        </p>
+
         <p class="home-tagline">
-          {dict.brand.tagline}
+          ART YOUR WAY — c’est l’art de créer sa propre vie.
         </p>
 
         <a href="/collections/" class="discover-link">
-          {dict.brand.discoverUniverse}
+          Découvrir mon univers
           <span aria-hidden="true">→</span>
         </a>
+
       </div>
+
     </div>
+
   </section>
+
 </BaseLayout>
 
 <style>
+
   .home {
-    padding: 0.5rem 0 2rem;
+    width: 100%;
+    padding: 20px 0;
   }
 
   .home-inner {
-    display: flex;
-    flex-direction: column;
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
-    max-width: 1100px;
+    gap: 45px;
   }
 
   .home-photo {
     width: 100%;
-    max-width: 960px;
-    overflow: hidden;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
   }
 
   .home-photo img {
     display: block;
     width: 100%;
+    max-width: 340px;
     height: auto;
+    max-height: 480px;
     object-fit: contain;
   }
 
   .home-content {
+    min-width: 0;
     text-align: center;
-    padding: 2rem 1rem 1rem;
-    max-width: 850px;
+    padding: 15px 0;
+  }
+
+  .artist-name {
+    font-family: "La Belle Aurore", cursive;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--color-accent);
+    margin: 0 0 24px;
   }
 
   .home-motto {
     font-family: var(--font-serif);
-    font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+    font-size: 30px;
     font-weight: 400;
-    line-height: 1.2;
-    color: var(--color-text);
-    margin: 0 0 0.65rem;
+    line-height: 1.3;
+    margin: 0 0 20px;
   }
 
   .home-tagline {
     font-family: var(--font-serif);
-    font-size: clamp(1.1rem, 2vw, 1.45rem);
+    font-size: 21px;
     font-style: italic;
-    font-weight: 400;
+    line-height: 1.5;
     color: var(--color-accent);
-    margin: 0 0 1.6rem;
+    margin: 0 0 26px;
   }
 
   .discover-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
-    padding: 0.7rem 1.4rem;
+    gap: 10px;
+    max-width: 100%;
+    padding: 9px 16px;
     border: 1px solid var(--color-accent);
     color: var(--color-accent);
     font-family: var(--font-sans);
-    font-size: 0.82rem;
-    letter-spacing: 0.05em;
-    transition: background-color 0.25s ease,
-                color 0.25s ease;
+    font-size: 14px;
+    transition: background-color 0.2s, color 0.2s;
   }
 
   .discover-link:hover {
-    background-color: var(--color-accent);
+    background: var(--color-accent);
     color: #ffffff;
   }
 
-  .discover-link:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 4px;
-  }
+  @media (max-width: 700px) {
 
-  @media (max-width: 600px) {
     .home {
-      padding: 0 0 1rem;
+      padding: 8px 0;
+    }
+
+    .home-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      width: 90%;
+    }
+
+    .home-photo img {
+      max-width: 240px;
+      max-height: 340px;
     }
 
     .home-content {
-      padding: 1.5rem 0.5rem;
+      padding: 5px 0 15px;
+    }
+
+    .artist-name {
+      font-size: 26px;
+      margin-bottom: 12px;
     }
 
     .home-motto {
-      font-size: 1.8rem;
+      font-size: 24px;
+      margin-bottom: 12px;
     }
 
     .home-tagline {
-      font-size: 1.15rem;
+      font-size: 18px;
+      margin-bottom: 18px;
     }
+
+    .discover-link {
+      font-size: 13px;
+    }
+
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -140,5 +182,6 @@ const dict = uiDictionary[lang];
       transition: none;
     }
   }
+
 </style>
 
