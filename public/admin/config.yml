@@ -22,8 +22,19 @@ collections:
             widget: list
             summary: "{{fields.ref}} — {{fields.title_fr}}"
             fields:
-              - { label: Référence, name: ref, widget: string }
-              - { label: Titre, name: title_fr, widget: string }
+              - label: Référence
+                name: ref
+                widget: string
+
+              - label: Titre (FR)
+                name: title_fr
+                widget: string
+
+              - label: Titre (EN)
+                name: title_en
+                widget: string
+                required: false
+
               - label: Série
                 name: series
                 widget: select
@@ -35,25 +46,93 @@ collections:
                   - "Nature Poétique"
                   - "Portraits Poétiques"
                   - "Mémoire des Lieux"
-              - { label: Année, name: year, widget: number, value_type: int }
-              - { label: Dimensions, name: dimensions, widget: string }
-              - { label: Technique et matières, name: medium, widget: string }
-              - { label: Photo principale, name: image, widget: image }
-              - { label: Prix (EUR), name: price_eur, widget: number, value_type: float, required: false }
-              - label: Statut
-                name: status
+                  - "Éléments"
+
+              - label: Année
+                name: year
+                widget: number
+                value_type: int
+
+              - label: Dimensions
+                name: dimensions
+                widget: string
+
+              - label: Format
+                name: artwork_format
                 widget: select
+                required: false
                 options:
-                  - { label: Disponible, value: disponible }
-                  - { label: Réservée, value: reservee }
-                  - { label: Vendue, value: vendue }
-                  - { label: Collection privée, value: collection_privee }
-                  - { label: Non disponible, value: non_disponible }
-                  - { label: Sur commande, value: sur_commande }
-                default: disponible
-              - { label: Œuvre à la une, name: featured, widget: boolean, default: false }
-              - { label: Poster disponible, name: poster_available, widget: boolean, default: false }
-              - { label: Description, name: description_fr, widget: text, required: false }
+                  - Carré
+                  - Vertical
+                  - Horizontal
+                  - Rond
+                  - Ovale
+                  - Autre
+
+              - label: Technique et matières (FR)
+                name: medium
+                widget: string
+
+              - label: Technique et matières (EN)
+                name: medium_en
+                widget: string
+                required: false
+
+              - label: Support
+                name: support
+                widget: string
+                required: false
+
+              - label: Œuvre originale
+                name: original
+                widget: boolean
+                default: true
+                required: false
+
+              - label: Œuvre signée
+                name: signed
+                widget: boolean
+                default: false
+                required: false
+
+              - label: Certificat d'authenticité
+                name: certificate
+                widget: boolean
+                default: false
+                required: false
+
+              - label: Encadrement
+                name: framing
+                widget: select
+                required: false
+                options:
+                  - Encadrée
+                  - Non encadrée
+                  - Encadrement sur demande
+
+              - label: Photo principale
+                name: image
+                widget: image
+
+              - label: Texte alternatif de la photo (FR)
+                name: image_alt_fr
+                widget: string
+                required: false
+
+              - label: Texte alternatif de la photo (EN)
+                name: image_alt_en
+                widget: string
+                required: false
+
+              - label: Autres angles / détails
+                name: gallery
+                widget: list
+                required: false
+                field:
+                  label: Photo
+                  name: photo
+                  widget: image
+
               - label: Photos en intérieur
                 name: interiors
                 widget: list
@@ -62,3 +141,151 @@ collections:
                   label: Photo
                   name: photo
                   widget: image
+
+              - label: Lien vidéo de l'œuvre
+                name: video_url
+                widget: string
+                required: false
+
+              - label: Prix (EUR)
+                name: price_eur
+                widget: number
+                value_type: float
+                min: 0
+                required: false
+
+              - label: Prix sur demande
+                name: price_on_request
+                widget: boolean
+                default: false
+                required: false
+
+              - label: Statut
+                name: status
+                widget: select
+                options:
+                  - { label: Disponible, value: disponible }
+                  - { label: Réservée, value: reservee }
+                  - { label: Vendue, value: vendue }
+                  - { label: Collection privée, value: collection_privee }
+                  - { label: En exposition, value: en_exposition }
+                  - { label: Non disponible, value: non_disponible }
+                  - { label: Sur commande, value: sur_commande }
+                default: disponible
+
+              - label: Œuvre à la une
+                name: featured
+                widget: boolean
+                default: false
+
+              - label: Visible sur le site
+                name: visible
+                widget: boolean
+                default: true
+                required: false
+
+              - label: Ordre d'affichage
+                name: display_order
+                widget: number
+                value_type: int
+                min: 0
+                default: 100
+                required: false
+
+              - label: Poster disponible
+                name: poster_available
+                widget: boolean
+                default: false
+
+              - label: Prix du poster (EUR)
+                name: poster_price_eur
+                widget: number
+                value_type: float
+                min: 0
+                required: false
+
+              - label: Formats des posters
+                name: poster_formats
+                widget: list
+                required: false
+                field:
+                  label: Format
+                  name: format
+                  widget: string
+
+              - label: Description (FR)
+                name: description_fr
+                widget: text
+                required: false
+
+              - label: Description (EN)
+                name: description_en
+                widget: text
+                required: false
+
+              - label: Histoire de l'œuvre (FR)
+                name: story_fr
+                widget: text
+                required: false
+
+              - label: Histoire de l'œuvre (EN)
+                name: story_en
+                widget: text
+                required: false
+
+              - label: Historique des expositions
+                name: exhibitions
+                widget: list
+                required: false
+                fields:
+                  - label: Nom de l'exposition
+                    name: name
+                    widget: string
+                  - label: Lieu
+                    name: location
+                    widget: string
+                    required: false
+                  - label: Année
+                    name: year
+                    widget: number
+                    value_type: int
+                    required: false
+
+              - label: Titre SEO (FR)
+                name: seo_title_fr
+                widget: string
+                required: false
+
+              - label: Titre SEO (EN)
+                name: seo_title_en
+                widget: string
+                required: false
+
+              - label: Description SEO (FR)
+                name: seo_description_fr
+                widget: text
+                required: false
+
+              - label: Description SEO (EN)
+                name: seo_description_en
+                widget: text
+                required: false
+
+              - label: Mots-clés (FR)
+                name: keywords_fr
+                widget: list
+                required: false
+                field:
+                  label: Mot-clé
+                  name: keyword
+                  widget: string
+
+              - label: Mots-clés (EN)
+                name: keywords_en
+                widget: list
+                required: false
+                field:
+                  label: Mot-clé
+                  name: keyword
+                  widget: string
+
