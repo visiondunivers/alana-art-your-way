@@ -1,178 +1,144 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import fs from "node:fs";
-import path from "node:path";
+import { uiDictionary, type ActiveLang } from "../data/i18n";
 
-const expositionPhotoPath = path.join(
-  process.cwd(),
-  "public",
-  "images",
-  "alana-exposition-01.png"
-);
-const hasExpositionPhoto = fs.existsSync(expositionPhotoPath);
-const heroImage = hasExpositionPhoto ? "/images/alana-exposition-01.png" : "";
+const lang: ActiveLang = "fr";
+const dict = uiDictionary[lang];
 ---
 
-<BaseLayout title="Alana Bideplan — Art Your Way">
-  <main class="page-wrap">
-    <section class="hero-atelier">
-      <div class="hero-copy">
-        <h1 class="artist-script">Alana Bideplan</h1>
-
-        <p class="artist-phrase">
-          Le vrai luxe, c'est la joie de vivre.
-        </p>
-
-        <p class="artist-echo">
-          ART YOUR WAY - L'art de créer sa propre vie.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/oeuvres">Découvrir les œuvres</a>
-          <a class="artist-link" href="/admin/">Espace artiste</a>
-        </div>
+<BaseLayout
+  lang={lang}
+  title="Alana Kapustina Bideplan — Artiste peintre | ART YOUR WAY"
+  description={`${dict.brand.motto} ${dict.brand.tagline}`}
+  image="/images/alana-exposition-01.png"
+  frAlternatePath="/"
+  enAlternatePath="/en/"
+>
+  <section class="home">
+    <div class="container home-inner">
+      <div class="home-photo">
+        <img
+          src="/images/alana-exposition-01.png"
+          alt="Alana Kapustina Bideplan — ART YOUR WAY"
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
 
-      <div class="hero-media">
-        {heroImage && (
-          <figure class="hero-frame">
-            <img
-              src={heroImage}
-              alt="Alana Bideplan entourée de ses œuvres lors d’une exposition"
-              class="hero-photo"
-            />
-          </figure>
-        )}
+      <div class="home-content">
+        <h1 class="home-motto">
+          {dict.brand.motto}
+        </h1>
+
+        <p class="home-tagline">
+          {dict.brand.tagline}
+        </p>
+
+        <a href="/collections/" class="discover-link">
+          {dict.brand.discoverUniverse}
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .page-wrap {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 0 2rem 4.5rem;
+  .home {
+    padding: 0.5rem 0 2rem;
   }
 
-  .hero-atelier {
-    padding: 3rem 0 3.5rem;
-    display: grid;
-    grid-template-columns: 0.86fr 1.44fr;
-    gap: 3.5rem;
-    align-items: center;
-  }
-
-  .artist-script {
-    margin: 0;
-    font-family: "Alex Brush", cursive;
-    font-size: clamp(3.4rem, 6.2vw, 5.3rem);
-    line-height: 1.08;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    color: #495D87;
-  }
-
-  .artist-phrase {
-    margin: 1.25rem 0 0.7rem;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(1.28rem, 2vw, 1.58rem);
-    line-height: 1.45;
-    color: #243044;
-    max-width: 30ch;
-  }
-
-  .artist-echo {
-    margin: 0 0 2.25rem;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-style: italic;
-    font-size: 1.08rem;
-    line-height: 1.65;
-    color: #576378;
-    max-width: 34ch;
-  }
-
-  .hero-actions {
+  .home-inner {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    gap: 1.25rem;
+    max-width: 1100px;
   }
 
-  .btn {
+  .home-photo {
+    width: 100%;
+    max-width: 960px;
+    overflow: hidden;
+  }
+
+  .home-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .home-content {
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+    max-width: 850px;
+  }
+
+  .home-motto {
+    font-family: var(--font-serif);
+    font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text);
+    margin: 0 0 0.65rem;
+  }
+
+  .home-tagline {
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-accent);
+    margin: 0 0 1.6rem;
+  }
+
+  .discover-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.78rem 1.6rem;
-    border-radius: 999px;
-    font-size: 0.92rem;
-    text-decoration: none;
-    transition: background-color 0.22s ease, transform 0.22s ease, color 0.22s ease;
+    gap: 1rem;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    transition: background-color 0.25s ease,
+                color 0.25s ease;
   }
 
-  .btn-primary {
-    background-color: #5C729E;
-    color: #FDF8F2;
-    border: 1px solid #5C729E;
+  .discover-link:hover {
+    background-color: var(--color-accent);
+    color: #ffffff;
   }
 
-  .btn-primary:hover {
-    background-color: #495D87;
-    border-color: #495D87;
-    transform: translateY(-1px);
+  .discover-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
   }
 
-  .artist-link {
-    font-size: 0.88rem;
-    color: #576378;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .artist-link:hover {
-    color: #495D87;
-    border-bottom-color: #495D87;
-  }
-
-  .hero-media {
-    width: 100%;
-  }
-
-  .hero-frame {
-    margin: 0;
-    padding: 0.65rem;
-    background: rgba(255, 255, 255, 0.6);
-    border: 1px solid rgba(73, 93, 135, 0.18);
-    border-radius: 8px;
-    box-shadow: 0 18px 40px rgba(36, 48, 68, 0.06);
-  }
-
-  .hero-photo {
-    display: block;
-    width: 100%;
-    min-height: 460px;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    object-position: center 15%;
-    border-radius: 4px;
-  }
-
-  @media (max-width: 900px) {
-    .page-wrap {
-      padding: 0 1.25rem 3.5rem;
+  @media (max-width: 600px) {
+    .home {
+      padding: 0 0 1rem;
     }
 
-    .hero-atelier {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      padding: 1.75rem 0 2.5rem;
+    .home-content {
+      padding: 1.5rem 0.5rem;
     }
 
-    .hero-photo {
-      min-height: 320px;
-      aspect-ratio: 4 / 3;
+    .home-motto {
+      font-size: 1.8rem;
+    }
+
+    .home-tagline {
+      font-size: 1.15rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .discover-link {
+      transition: none;
     }
   }
 </style>
+
