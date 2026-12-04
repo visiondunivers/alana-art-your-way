@@ -1,51 +1,221 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import catalog from "../data/artworks.json";
+import fs from "node:fs";
+import path from "node:path";
 
 const artworks = catalog.items ?? [];
-const hero =
+const featuredWork =
   artworks.find((item) => item.featured === true) ??
   artworks.find((item) => item.ref === "2026-RF-01") ??
   artworks[0];
+
+const expositionPhotoPath = path.join(
+  process.cwd(),
+  "public",
+  "images",
+  "alana-exposition-01.png"
+);
+const hasExpositionPhoto = fs.existsSync(expositionPhotoPath);
+
+const heroImage = hasExpositionPhoto
+  ? "/images/alana-exposition-01.png"
+  : featuredWork?.image ?? "/images/artworks/2026-RF-01-souffle-atlantique.jpg";
+
+const heroAlt = hasExpositionPhoto
+  ? "Alana entourée de ses œuvres lors d’une exposition"
+  : featuredWork?.title_fr ?? "Œuvre d’Alana";
 ---
-<BaseLayout title="ALANA — ART YOUR WAY | Accueil">
-  <main style="max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem;">
-    <section id="oeuvre" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; align-items: center;">
-      <div>
-        <p style="letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; color: var(--olive); margin: 0 0 0.75rem;">
-          Artiste plasticienne contemporaine · Poétique de la matière
+
+<BaseLayout title="ALANA — Art Your Way">
+  <main class="page-wrap">
+    <section class="hero-atelier">
+      <div class="hero-copy">
+        <h1 class="artist-name">ALANA</h1>
+        <p class="artist-subtitle">
+          Artiste plasticienne · Peinture, couleur et matière sur la côte atlantique
         </p>
-        <h1 style="font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 1rem;">
-          Le vrai luxe, c’est la joie de vivre.
-        </h1>
-        <p style="margin: 0 0 1.5rem;">
-          ART YOUR WAY — L’art de créer sa propre vie. Peinture, lumière, couleur et matières vivantes sur la côte atlantique française.
-        </p>
-        <a class="btn" href="#philosophie">Découvrir la démarche</a>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#oeuvres">Découvrir les œuvres</a>
+          <a class="btn btn-secondary" href="#atelier">L’atelier</a>
+        </div>
       </div>
 
-      <article style="background: var(--rose-soft); padding: 1.25rem; border-radius: 18px; border: 1px solid rgba(200, 162, 74, 0.35);">
-        <img
-          src={hero.image}
-          alt={hero.title_fr}
-          style="width: 100%; height: auto; border-radius: 12px; display: block; margin-bottom: 1rem;"
-        />
-        <p style="margin: 0 0 0.35rem; font-size: 0.85rem; color: var(--coral-med);">
-          {hero.series} · Réf. {hero.ref}
-        </p>
-        <h2 style="margin: 0 0 0.35rem; font-size: 1.5rem;">{hero.title_fr}</h2>
-        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">
-          {hero.year} · {hero.dimensions} · <strong>{hero.price_eur} €</strong>
-        </p>
-        <p style="margin: 0; font-size: 0.9rem;">{hero.medium}</p>
-      </article>
+      <div class="hero-media">
+        <img src={heroImage} alt={heroAlt} class="hero-photo" />
+      </div>
     </section>
 
-    <section id="philosophie" style="margin-top: 4rem; background: #fff; padding: 2rem; border-radius: 18px; border: 1px solid rgba(216, 154, 163, 0.5);">
-      <h2 style="margin: 0 0 0.75rem; font-size: 1.65rem;">Poétique de la matière</h2>
-      <p style="margin: 0;">
-        La richesse d’un instant ne se mesure pas à ce que l’on possède, mais à la beauté de ce que l’on éprouve. À travers la couleur, la lumière et la matière, chaque œuvre invite à savourer la beauté de la vie.
+    <section id="atelier" class="atelier-note">
+      <p>
+        Un travail attentif à la lumière, aux textures et à la présence vivante de la matière,
+        entre la côte atlantique, l’atelier et les lieux qui accueillent chaque toile.
       </p>
     </section>
+
+    {featuredWork && (
+      <section id="oeuvres" class="work-preview">
+        <div class="work-media">
+          <img
+            src={featuredWork.image}
+            alt={featuredWork.title_fr}
+            class="work-photo"
+          />
+        </div>
+
+        <div class="work-details">
+          <p class="work-meta">
+            {featuredWork.series} · {featuredWork.year}
+          </p>
+          <h2 class="work-title">{featuredWork.title_fr}</h2>
+          <p class="work-specs">
+            {featuredWork.dimensions}
+            {featuredWork.price_eur ? ` · ${featuredWork.price_eur} €` : ""}
+          </p>
+        </div>
+      </section>
+    )}
   </main>
 </BaseLayout>
+
+<style>
+  .page-wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 1.75rem 5rem;
+  }
+
+  .hero-atelier {
+    padding: 3.5rem 0 4.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .artist-name {
+    margin: 0;
+    font-size: clamp(2.5rem, 4.8vw, 3.8rem);
+    line-height: 1.04;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    color: #1c1917;
+  }
+
+  .artist-subtitle {
+    margin: 1rem 0 2rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #57534e;
+    max-width: 34ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.72rem 1.45rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-primary {
+    background-color: #1c1917;
+    color: #faf7f2;
+    border: 1px solid #1c1917;
+  }
+
+  .btn-primary:hover {
+    background-color: #38332e;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: #1c1917;
+    border: 1px solid #d6d0c4;
+  }
+
+  .btn-secondary:hover {
+    border-color: #1c1917;
+  }
+
+  .hero-media {
+    width: 100%;
+  }
+
+  .hero-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 4px;
+  }
+
+  .atelier-note {
+    max-width: 680px;
+    margin: 0 auto 5rem;
+    text-align: center;
+    color: #57534e;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .work-preview {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(28, 25, 23, 0.08);
+  }
+
+  .work-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .work-meta {
+    margin: 0 0 0.4rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: #78716c;
+  }
+
+  .work-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: #1c1917;
+  }
+
+  .work-specs {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #44403c;
+  }
+
+  @media (max-width: 860px) {
+    .hero-atelier,
+    .work-preview {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .hero-atelier {
+      padding: 2.25rem 0 3rem;
+    }
+  }
+</style>
