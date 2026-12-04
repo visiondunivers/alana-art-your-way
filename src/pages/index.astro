@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import artworks from "../data/artworks.json";
+
+const hero = artworks[0];
+---
+<BaseLayout title="ALANA — ART YOUR WAY | Accueil">
+  <main style="max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem;">
+    <section id="oeuvre" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; align-items: center;">
+      <div>
+        <p style="letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; color: var(--olive); margin: 0 0 0.75rem;">
+          Artiste plasticienne contemporaine · Poétique de la matière
+        </p>
+        <h1 style="font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 0 0 1rem;">
+          Le vrai luxe, c’est la joie de vivre.
+        </h1>
+        <p style="margin: 0 0 1.5rem;">
+          ART YOUR WAY — L’art de créer sa propre vie. Peinture, lumière, couleur et matières vivantes sur la côte atlantique française.
+        </p>
+        <a class="btn" href="#philosophie">Découvrir la démarche</a>
+      </div>
+
+      <article style="background: var(--rose-soft); padding: 1.25rem; border-radius: 18px; border: 1px solid rgba(200, 162, 74, 0.35);">
+        <img
+          src={hero.image}
+          alt={hero.title_fr}
+          style="width: 100%; height: auto; border-radius: 12px; display: block; margin-bottom: 1rem;"
+        />
+        <p style="margin: 0 0 0.35rem; font-size: 0.85rem; color: var(--coral-med);">
+          {hero.series} · Réf. {hero.ref}
+        </p>
+        <h2 style="margin: 0 0 0.35rem; font-size: 1.5rem;">{hero.title_fr}</h2>
+        <p style="margin: 0 0 0.5rem; font-size: 0.95rem;">
+          {hero.year} · {hero.dimensions} · <strong>{hero.price_eur} €</strong>
+        </p>
+        <p style="margin: 0; font-size: 0.9rem;">{hero.medium}</p>
+      </article>
+    </section>
+
+    <section id="philosophie" style="margin-top: 4rem; background: #fff; padding: 2rem; border-radius: 18px; border: 1px solid rgba(216, 154, 163, 0.5);">
+      <h2 style="margin: 0 0 0.75rem; font-size: 1.65rem;">Poétique de la matière</h2>
+      <p style="margin: 0;">
+        La richesse d’un instant ne se mesure pas à ce que l’on possède, mais à la beauté de ce que l’on éprouve. À travers la couleur, la lumière et la matière, chaque œuvre invite à savourer la beauté de la vie.
+      </p>
+    </section>
+  </main>
+</BaseLayout>
