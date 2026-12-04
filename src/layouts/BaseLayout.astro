@@ -6,7 +6,7 @@ interface Props {
 
 const {
   title,
-  description = "ALANA — ART YOUR WAY · Artiste plasticienne contemporaine"
+  description = "Alana Bideplan — Art Your Way · Artiste plasticienne contemporaine"
 } = Astro.props;
 ---
 <!doctype html>
@@ -16,6 +16,12 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
         --cream: #FDF8F2;
@@ -39,7 +45,7 @@ const {
         margin: 0;
         background: var(--cream);
         color: var(--ink);
-        font-family: Georgia, "Times New Roman", serif;
+        font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
         line-height: 1.65;
         overflow-x: hidden;
       }
@@ -56,8 +62,8 @@ const {
         justify-content: space-between;
         gap: 1rem;
         padding: 1.1rem 2rem;
-        background: rgba(253, 248, 242, 0.94);
-        border-bottom: 1px solid rgba(200, 162, 74, 0.25);
+        background: rgba(253, 248, 242, 0.95);
+        border-bottom: 1px solid rgba(200, 162, 74, 0.22);
       }
 
       .logo-link {
@@ -75,8 +81,8 @@ const {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 1.35rem;
-        font-size: 0.95rem;
+        gap: 1.5rem;
+        font-size: 1rem;
       }
 
       nav a {
@@ -84,7 +90,7 @@ const {
       }
 
       nav a:hover {
-        color: #9e472a;
+        color: #8c432b;
       }
 
       .btn {
@@ -115,7 +121,7 @@ const {
 
       .footer-copy {
         margin: 0;
-        font-size: 0.88rem;
+        font-size: 0.92rem;
         color: #57534e;
       }
 
@@ -138,7 +144,7 @@ const {
 
       .social-link:hover {
         background-color: rgba(28, 25, 23, 0.06);
-        color: #9e472a;
+        color: #8c432b;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -153,8 +159,8 @@ const {
   </head>
   <body>
     <header>
-      <a href="/" aria-label="ALANA — ART YOUR WAY Accueil" class="logo-link">
-        <img src="/images/logo-alana.png" alt="ALANA — ART YOUR WAY" class="logo-img" />
+      <a href="/" aria-label="Alana Bideplan — Art Your Way Accueil" class="logo-link">
+        <img src="/images/logo-alana.png" alt="Alana Bideplan — Art Your Way" class="logo-img" />
       </a>
       <nav>
         <a href="/">Accueil</a>
