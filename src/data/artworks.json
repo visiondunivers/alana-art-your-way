@@ -3,16 +3,37 @@
     {
       "ref": "2026-RF-01",
       "title_fr": "Souffle atlantique",
+      "title_en": "Atlantic Breath",
       "series": "Rêves au Féminin",
       "year": 2026,
       "dimensions": "40 × 40 cm",
       "medium": "Acrylique, huile, collage, tissu et sable sur toile de coton",
+      "medium_en": "Acrylic, oil, collage, fabric and sand on cotton canvas",
       "price_eur": 480,
       "status": "disponible",
       "featured": true,
       "image": "/images/artworks/2026-RF-01-souffle-atlantique.jpg",
       "poster_available": false,
-      "description_fr": "Œuvre mêlant peinture, sable, tissu et fragments de presse sur toile de coton, inspirée par l'air marin et la lumière de la côte atlantique.",
+      "description_fr": "Les rayons du soleil sur la peau au bord de l’océan après une baignade, la fraîcheur délicate d’une brise atlantique, le plaisir d’enfouir ses mains dans le sable chaud, le murmure des vagues et le cri des mouettes…\n\nAvec Souffle atlantique, j’ai voulu traduire cette sensation de fusion avec la nature, lorsque le corps, les éléments et les sensations ne font plus qu’un.\n\nLa chevelure devient le prolongement du mouvement des vagues et du souffle du vent. Le sable véritable et le tissu se mêlent à la peinture, effaçant peu à peu les frontières entre le réel et sa représentation.\n\nLes fragments du journal régional Sud Ouest participent à cette même continuité : là où le journal garde la trace d’un événement, la peinture en préserve la mémoire sensible.\n\nAu-delà du paysage et de la figure féminine, j’ai cherché à saisir cette harmonie intime avec la nature, cette délicieuse sensation de ne plus être simplement au cœur d’un instant, mais d’en faire pleinement partie.",
+      "description_en": "The sun’s rays on the skin by the ocean after a swim, the gentle coolness of an Atlantic breeze, the pleasure of burying one's hands in warm sand, the murmur of waves and the calls of seagulls…\n\nWith Souffle atlantique, I wanted to express that sensation of becoming one with nature, when the body, the elements and the senses merge into a single experience.\n\nThe flowing hair becomes an extension of the movement of the waves and the breath of the wind. Real sand and fabric blend with the paint, gradually dissolving the boundaries between reality and its representation.\n\nFragments of the regional newspaper Sud Ouest contribute to this same continuity: where the newspaper preserves the record of an event, painting preserves its sensory memory.\n\nBeyond the landscape and the feminine figure, I sought to capture this intimate harmony with nature, that delightful sensation of no longer simply being present in a moment, but becoming fully part of it.",
+      "interiors": []
+    },
+    {
+      "ref": "2026-BO-01",
+      "title_fr": "Énergie Salée",
+      "title_en": "Salty Energy",
+      "series": "Basque Océan",
+      "year": 2026,
+      "dimensions": "29 × 29 × 3 cm",
+      "medium": "Acrylique, huile et collage sur toile de coton",
+      "medium_en": "Acrylic, oil and collage on cotton canvas",
+      "price_eur": 350,
+      "status": "disponible",
+      "featured": false,
+      "image": "/images/artworks/Alana_Bideplan_Energie_salee_2026.jpg",
+      "poster_available": false,
+      "description_fr": "Un ami saxophoniste venu de Bordeaux, une table au soleil, des huîtres au goût iodé, un jazz léger et joyeux, le plaisir d’être ensemble… C’est de cet instant qu’est née Énergie Salée.\n\nJ’ai voulu retenir sur la toile cette harmonie entre les saveurs de l’océan, la chaleur du soleil et les notes de jazz. Quelques fragments du journal régional Sud Ouest, glissés dans la matière, ancrent l’œuvre dans la vie quotidienne d’ici, comme un souvenir pris sur le vif.\n\nLes couleurs, le relief et le rythme prolongent cette parenthèse heureuse. Une invitation à savourer pleinement ces instants simples et précieux.\n\nLe vrai luxe, c’est la joie de vivre.",
+      "description_en": "A saxophonist friend visiting from Bordeaux, a sunlit table, the briny taste of oysters, light and joyful jazz, the pleasure of being together… Énergie Salée was born from that moment.\n\nI wanted to capture on canvas the harmony between the flavours of the ocean, the warmth of the sun and the notes of jazz. Fragments of the regional newspaper Sud Ouest, embedded in the texture, root the artwork in everyday local life, like a memory captured in the moment.\n\nColour, texture and rhythm prolong this moment of happiness. An invitation to fully savour life's simple and precious moments.\n\nTrue luxury is the joy of living.",
       "interiors": []
     }
   ]
