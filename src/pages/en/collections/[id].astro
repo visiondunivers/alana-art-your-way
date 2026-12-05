@@ -1,5 +1,5 @@
 ---
-import BaseLayout from "../../../layouts/BaseLayout.astro";
+import CollectionPage from "../../../components/CollectionPage.astro";
 import collectionsData from "../../../data/collections.json";
 
 export function getStaticPaths() {
@@ -14,48 +14,5 @@ export function getStaticPaths() {
 const { collection } = Astro.props;
 ---
 
-<BaseLayout title={collection.title_en} lang="en">
-  <main class="collection-page">
-    <a href="/en/collections/">← All collections</a>
+<CollectionPage collection={collection} lang="en" />
 
-    <h1>{collection.title_en}</h1>
-
-    {collection.cover_image && (
-      <img
-        src={collection.cover_image}
-        alt={collection.title_en}
-      />
-    )}
-
-    <div class="description">
-      {collection.description_en
-        .split("\n\n")
-        .map((paragraph) => <p>{paragraph}</p>)}
-    </div>
-  </main>
-</BaseLayout>
-
-<style>
-  .collection-page {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 40px 24px;
-  }
-
-  h1 {
-    margin: 30px 0;
-  }
-
-  img {
-    width: 100%;
-    max-height: 600px;
-    object-fit: contain;
-  }
-
-  .description {
-    max-width: 800px;
-    margin: 40px auto;
-    font-size: 18px;
-    line-height: 1.8;
-  }
-</style>
