@@ -32,7 +32,13 @@ const artworks = artworksData.items
   );
 ---
 
-<BaseLayout title={title} lang={lang}>
+<BaseLayout
+  title={`${title} — ALANA | ART YOUR WAY`}
+  lang={lang}
+  description={description}
+  frAlternatePath={`/collections/${collection.id}/`}
+  enAlternatePath={`/en/collections/${collection.id}/`}
+>
   <main class="collection-page">
 
     <a class="back-link" href={collectionsPath}>
